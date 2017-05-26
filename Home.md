@@ -9,3 +9,11 @@ Navigate to the script, click on the Raw button and copy the URL. Then, dependin
 **wget, root privileges needed:**
 
 `wget -q -O - RAW-URL-OF-SCRIPT | sudo /bin/bash`
+
+**curl, root privileges not needed:**
+
+`curl -Ls RAW-URL-OF-SCRIPT | /bin/bash`
+
+**curl, root privileges needed:**
+
+`curl -Ls RAW-URL-OF-SCRIPT | sudo /bin/bash`
