@@ -1,7 +1,5 @@
-This is rather rough at the moment... but you should get the gist of things. Editing and clarification is welcome.
-
 # 1. Get the script
-[Download the support script](https://github.com/pfeerick/pine64-scripts/blob/master/pinebook/pinebook_lcd-brightness.sh), place in /usr/local/bin, and make sure it's executable (i.e. `chmod +x`)!
+[Download the support script](https://github.com/pfeerick/pine64-scripts/blob/master/pinebook/pinebook_lcd-brightness.sh), place in `/usr/local/bin`, and make sure it's executable (i.e. `chmod +x`)!
 
 # 2. Create new group to manipulate gpios
 `sudo addgroup gpio`
@@ -10,7 +8,16 @@ This is rather rough at the moment... but you should get the gist of things. Edi
 `sudo usermod -aG gpio user-name`
 
 # 4. Allow gpio users to alter required sys paths
-Add permission changes to rc.local so they are persistent (add following lines before exit 0)
+## 4.1 Systemd
+[Download the systemd service file](https://github.com/pfeerick/pine64-scripts/blob/master/pinebook/pinebook-lcd-brightness-gpio.service), place it in `/etc/systemd/system` and run `sudo systemctl enable pinebook-lcd-brightness-gpio.service` to enable it. 
+
+## 4.2 Semi-manually via /etc/rc.local
+Add the permission changes to rc.local so they are persistent (add the following line before exit 0):
+
+`/usr/local/bin/pinebook_lcd-brightness.sh -b`
+
+## 4.3 Manually via /etc/rc.local
+Add permission changes to rc.local so they are persistent (add following lines before exit 0):
 
     chown root:gpio /sys/class/backlight/lcd0/actual_brightness /sys/class/backlight/lcd0/max_brightness /sys/class/backlight/lcd0/brightness
     chmod 664 /sys/class/backlight/lcd0/actual_brightness /sys/class/backlight/lcd0/max_brightness /sys/class/backlight/lcd0/brightness
